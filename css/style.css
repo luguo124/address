@@ -236,4 +236,4 @@ footer a:hover { text-decoration: underline }
 .dark .globe b { clip-path: circle(39%) }
 .dark .compass b { clip-path: circle(38.5%) }
 .dark .identity b { clip-path: inset(17% 7% round 14%) }
-.dark .backup b { clip-path: polygon(50% 9%,88% 29%,88% 41%,83% 44%,88% 48%,88% 60%,83% 63%,88% 66%,88% 74%,50% 91%,12% 74%,12% 66%,17% 63%,12% 60%,12% 48%,17% 44%,12% 41%,12% 29%) }
+.dark .backup i { clip-path: url(#layers) }

@@ -14,7 +14,7 @@
     applyTheme();
     systemDark.addEventListener('change', applyTheme);
   </script>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <div class="circles" aria-hidden="true">
@@ -34,6 +34,15 @@
           <stop stop-color="white"/>
           <stop offset="1" stop-color="#a2ffe0"/>
         </linearGradient>
+        <clipPath id="layers" clipPathUnits="objectBoundingBox">
+          <path transform="scale(.003125)" d="
+            M146 36 Q160 29 174 36 L273 87 Q281 91 281 98 V113 Q281 119 272 124 L251 136
+            L274 149 Q280 152 280 159 V173 Q280 179 273 182 L253 194
+            L274 206 Q280 210 280 216 V225 Q280 231 273 235
+            L175 288 Q160 295 145 288 L47 235 Q38 231 38 225 V216 Q38 210 45 206
+            L66 194 L43 182 Q38 179 38 173 V159 Q38 152 45 149
+            L67 136 L44 124 Q38 120 38 114 V98 Q38 91 47 87 Z"/>
+        </clipPath>
       </defs>
       <rect width="40" height="40" rx="12" fill="url(#jade)"/>
       <path fill="#fff" d="M7.7 17.6 30.5 8q2.2-.9 1.7 1.5L27.3 30q-.4 1.8-2 .7L18 25l-3.6-3.2-6.7-2.3q-2.3-.9 0-1.9Z"/>
