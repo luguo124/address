@@ -7,13 +7,30 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="circles" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
 <main>
   <header>
     <h1><svg viewBox="0 0 40 40" aria-hidden="true">
-      <rect width="40" height="40" rx="12" fill="#00875d"/>
-      <path d="M8 18 32 8 22 32l-4-10z" fill="white"/>
-      <path d="M18 22 32 8 22 32z" fill="#80f4c8"/>
-    </svg>原型导航</h1>
+      <defs>
+        <linearGradient id="jade" x2=".45" y2="1">
+          <stop stop-color="#3ce6b3"/>
+          <stop offset=".52" stop-color="#00ab78"/>
+          <stop offset="1" stop-color="#006848"/>
+        </linearGradient>
+        <linearGradient id="wing" x2=".8" y2="1">
+          <stop stop-color="white"/>
+          <stop offset="1" stop-color="#a2ffe0"/>
+        </linearGradient>
+      </defs>
+      <rect width="40" height="40" rx="12" fill="url(#jade)"/>
+      <path fill="#fff" d="M7.7 17.6 30.5 8q2.2-.9 1.7 1.5L27.3 30q-.4 1.8-2 .7L18 25l-3.6-3.2-6.7-2.3q-2.3-.9 0-1.9Z"/>
+      <path fill="#64dabb" d="M14.4 21.8 29 11l-10.8 12.5L17 30Z"/>
+      <path fill="#168c70" d="m17 30 1.2-6.5 4 2.7Z"/>
+      <path fill="url(#wing)" d="M18.2 23.5 31.8 8.4q.6.1.4 1.1L27.3 30q-.4 1.8-2 .7Z"/>
+    </svg><span>原型导航<small lang="en">Prototype Navigation</small></span></h1>
     <button popovertarget="guide">访问说明</button>
     <div id="guide" popover>
       <strong>内网 hosts 配置</strong>
