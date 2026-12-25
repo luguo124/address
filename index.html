@@ -4,7 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>原型导航</title>
-  <link rel="stylesheet" href="css/style.css">
+  <script>
+    const systemDark = matchMedia('(prefers-color-scheme: dark)');
+    let theme;
+    try { theme = localStorage.getItem('navTheme'); } catch {}
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : systemDark.matches);
+    }
+    applyTheme();
+    systemDark.addEventListener('change', applyTheme);
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 <div class="circles" aria-hidden="true">
@@ -31,6 +41,10 @@
       <path fill="#168c70" d="m17 30 1.2-6.5 4 2.7Z"/>
       <path fill="url(#wing)" d="M18.2 23.5 31.8 8.4q.6.1.4 1.1L27.3 30q-.4 1.8-2 .7Z"/>
     </svg><span>原型导航<small lang="en">Prototype Navigation</small></span></h1>
+    <button id="theme" type="button">
+      <span class="moon">切换到夜间模式<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></span>
+      <span class="sun">切换到日间模式<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span>
+    </button>
     <button popovertarget="guide">访问说明</button>
     <div id="guide" popover>
       <strong>内网 hosts 配置</strong>
@@ -62,5 +76,12 @@
   </nav>
   <footer>© 2026–2027 <a href="https://litao1.eu.org/" target="_blank" rel="noopener">LiTao</a>. All Rights Reserved.</footer>
 </main>
+<script>
+  document.getElementById('theme').onclick = () => {
+    theme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+    applyTheme();
+    try { localStorage.setItem('navTheme', theme); } catch {}
+  };
+</script>
 </body>
 </html>

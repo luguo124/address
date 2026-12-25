@@ -24,9 +24,9 @@ button {
   color: #006747;
   background: #ffffffa6;
 }
-button::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 1px 3px 10px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) }
-button:hover, header:has(:popover-open) button { background: white }
-header:has(:popover-open) button::after { transform: translateY(3px) rotate(225deg) }
+[popovertarget]::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 1px 3px 10px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) }
+button:hover, header:has(:popover-open) [popovertarget] { background: white }
+header:has(:popover-open) [popovertarget]::after { transform: translateY(3px) rotate(225deg) }
 #guide {
   width: min(360px, 92vw);
   padding: 18px;
@@ -37,7 +37,7 @@ header:has(:popover-open) button::after { transform: translateY(3px) rotate(225d
   font-size: 14px;
 }
 @supports (top: anchor(bottom)) {
-  button { anchor-name: --help }
+  [popovertarget] { anchor-name: --help }
   #guide { position: absolute; inset: calc(anchor(--help bottom) + 10px) anchor(--help right) auto auto; margin: 0 }
 }
 code { display: block; overflow-wrap: anywhere; margin: 8px 0 14px; padding: 9px; background: #edfaf5; border-radius: 6px; font-size: 13px }
@@ -211,3 +211,29 @@ footer a:hover { text-decoration: underline }
 @keyframes point { 15% { transform: rotate(35deg) } 24% { transform: rotate(-14deg) } 34% { transform: rotate(5deg) } 45% { transform: rotate(0) } }
 @keyframes scan { 0%,60% { top: 20%; opacity: 0 } 70% { opacity: .9 } 95%,100% { top: 78%; opacity: 0 } }
 @keyframes reveal { 0%,60% { scale: 1 0 } 95%,100% { scale: 1 1; opacity: 0 } }
+
+#theme { margin: 0 10px 0 auto; width: 40px; height: 40px; padding: 0; font-size: 0; flex: none }
+#theme svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.sun, .dark .moon { display: none }
+.dark .sun { display: inline }
+@media (max-width: 350px) {
+  [popovertarget] { padding-inline: 8px }
+  #theme { margin-right: 5px }
+}
+.dark { color-scheme: dark }
+.dark body { background: radial-gradient(ellipse at top, #12382f, #061714); color: #ecfff8 }
+.dark nav a:not(.server), .dark #guide { background: #17372f }
+.dark nav a { box-shadow: inset 0 0 0 1px #95ffda22, 0 10px 28px #0003 }
+.dark .server { background: linear-gradient(145deg,#00885b,#00523c) }
+.dark :is(h1, nav a:not(.server)) small, .dark footer { color: #afd0c5 }
+.dark button, .dark code { color: #b9fce0; border-color: #89efc647; background: #0c2923 }
+.dark button:hover, .dark header:has(:popover-open) [popovertarget] { background: #245345 }
+.dark .tool span { border-color: #336555 }
+.dark :focus-visible { outline-color: #75fbc8 }
+.dark .circles span { background: #61ffc610 }
+.dark .globe i::before { border-color: #68ffca80 }
+/* 深色卡片上沿图标轮廓裁掉原图白底。 */
+.dark .globe b { clip-path: circle(39%) }
+.dark .compass b { clip-path: circle(38.5%) }
+.dark .identity b { clip-path: inset(17% 7% round 14%) }
+.dark .backup b { clip-path: polygon(50% 9%,88% 29%,88% 41%,83% 44%,88% 48%,88% 60%,83% 63%,88% 66%,88% 74%,50% 91%,12% 74%,12% 66%,17% 63%,12% 60%,12% 48%,17% 44%,12% 41%,12% 29%) }
