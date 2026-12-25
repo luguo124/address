@@ -1,86 +1,49 @@
-<!--q3402674724-->
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta name="Author" content="litao">
-    <meta name="Keywords" content="">
-    <meta name="Description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="favicon" href="favicon.ico">
-    <title>原型地址</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>原型导航</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-    <div id="all">
-        <div class="wrapper">
-            <div class="main">
-                <h1>原型地址</h1>
-                <div class="content">
-                    <div class="content-top">
-                        <h2> Ctrl+D 收藏本页到收藏夹</h2>
-                        <ul>
-                            <li>
-                                内网地址
-                                <a href="https://prototype.sdichealth.com"
-                                    target="_blank"><i>https://prototype.sdichealth.com</i></a>
-
-                                <span>hosts：10.61.139.11  prototype.sdichealth.com</span>
-                            </li>
-                            <li>
-                                公网地址
-                                <a href="https://pintree.litao1.eu.org"
-                                    target="_blank"><i>https://pintree.litao1.eu.org</i></a>
-
-                                </span></span>
-                            </li>
-                            <li>
-                                公网地址（备用）
-                                <a href="https://pintree.litao2.eu.org"
-                                    target="_blank"><i>https://pintree.litao2.eu.org</i></a>
-
-                                </span></span>
-                            </li>
-                            <li>
-                                sdichealth导航
-                                <a href="https://gtnav.pages.dev"
-                                    target="_blank"><i>https://gtnav.pages.dev</i></a>
-
-                                </span></span>
-                            </li> 
-                            <li>
-                                身份生成
-                                <a href="https://idcard.litao1.eu.org"
-                                    target="_blank"><i>https://idcard.litao1.eu.org</i></a>
-
-                                </span></span>
-                            </li>
-
-                            <li>
-                                <span>部分中国网络屏蔽网址，如遇打不开获加载缓慢的情况，请使用 🪜 访问！</span>
-                        </ul>
-
-                    </div>
-                </div>
-                <p class="footer">© 2026-2027 <a href="https://litao1.eu.org/" target="_blank"><i></i>LiTao</a> . All
-                    Rights Reserved</p>
-            </div>
-            <ul class="bg-bubbles">
-                <li></li>
-                <li></li>
-                <li></li>
-                <li></li>
-                <li></li>
-                <li></li>
-                <li></li>
-                <li></li>
-                <li></li>
-                <li></li>
-            </ul>
-        </div>
+<main>
+  <header>
+    <h1><svg viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="12" fill="#00875d"/>
+      <path d="M8 18 32 8 22 32l-4-10z" fill="white"/>
+      <path d="M18 22 32 8 22 32z" fill="#80f4c8"/>
+    </svg>原型导航</h1>
+    <button popovertarget="guide">访问说明</button>
+    <div id="guide" popover>
+      <strong>内网 hosts 配置</strong>
+      <code>10.61.139.11 prototype.sdichealth.com</code>
+      公网访问缓慢时，可尝试备用地址。
     </div>
+  </header>
+  <nav aria-label="原型与工具">
+    <a class="server" href="https://prototype.sdichealth.com" target="_blank" rel="noopener">
+      <i aria-hidden="true"></i>
+      <span>内网地址<small>prototype.sdichealth.com</small></span>
+    </a>
+    <a class="globe" href="https://pintree.litao1.eu.org" target="_blank" rel="noopener">
+      <i aria-hidden="true"><b></b></i>
+      <span>公网地址<small>pintree.litao1.eu.org</small></span>
+    </a>
+    <a class="backup" href="https://pintree.litao2.eu.org" target="_blank" rel="noopener">
+      <i aria-hidden="true"><b></b></i>
+      <span>公网备用<small>pintree.litao2.eu.org</small></span>
+    </a>
+    <a class="tool compass" href="https://gtnav.pages.dev" target="_blank" rel="noopener">
+      <i aria-hidden="true"><b></b></i>
+      <span>SDICHealth 导航<small>gtnav.pages.dev</small></span>
+    </a>
+    <a class="tool identity" href="https://idcard.litao1.eu.org" target="_blank" rel="noopener">
+      <i aria-hidden="true"><b></b></i>
+      <span>身份生成<small>idcard.litao1.eu.org</small></span>
+    </a>
+  </nav>
+  <footer>© 2026–2027 <a href="https://litao1.eu.org/" target="_blank" rel="noopener">LiTao</a>. All Rights Reserved.</footer>
+</main>
 </body>
-
 </html>
